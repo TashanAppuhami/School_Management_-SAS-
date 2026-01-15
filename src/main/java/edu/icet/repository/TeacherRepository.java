@@ -1,4 +1,7 @@
 package edu.icet.repository;
 
-public interface TeacherRepository {
+import edu.icet.entity.TeacherEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TeacherRepository extends JpaRepository<TeacherEntity,Integer> {
 }
