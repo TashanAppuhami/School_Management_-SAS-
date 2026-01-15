@@ -11,7 +11,7 @@ public class TeacherDto {
     private  Integer id;
     private Integer schoolId;
     private String name;
-    private String subject;
+    private String subjectId;
     private String phone;
     private String address;
     private Gender gender;

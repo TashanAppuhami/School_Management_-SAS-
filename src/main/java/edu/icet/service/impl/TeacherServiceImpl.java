@@ -1,10 +1,12 @@
 package edu.icet.service.impl;
 
+import edu.icet.dto.StudentDto;
 import edu.icet.dto.TeacherDto;
 import edu.icet.entity.TeacherEntity;
 import edu.icet.repository.TeacherRepository;
 import edu.icet.service.TeacherSerivice;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,33 +17,17 @@ import java.util.List;
 public class TeacherServiceImpl implements TeacherSerivice {
 
     final TeacherRepository teacherRepository;
+    final ModelMapper mapper;
 
     @Override
     public void addTeacher(TeacherDto teacher) {
-        TeacherEntity teacherEntity = new TeacherEntity();
-
-        teacherEntity.setSchoolId(teacher.getSchoolId());
-        teacherEntity.setName(teacher.getName());
-        teacherEntity.setPhone(teacher.getPhone());
-        teacherEntity.setSubject(teacher.getSubject());
-        teacherEntity.setAddress(teacher.getAddress());
-        teacherEntity.setGender(teacher.getGender());
-
+        TeacherEntity teacherEntity = mapper.map(teacher,TeacherEntity.class);
         teacherRepository.save(teacherEntity);
     }
 
     @Override
     public void upateTeacher(TeacherDto teacher) {
-        TeacherEntity teacherEntity = new TeacherEntity();
-
-        teacherEntity.setId(teacher.getId());
-        teacherEntity.setSchoolId(teacher.getSchoolId());
-        teacherEntity.setName(teacher.getName());
-        teacherEntity.setPhone(teacher.getPhone());
-        teacherEntity.setSubject(teacher.getSubject());
-        teacherEntity.setAddress(teacher.getAddress());
-        teacherEntity.setGender(teacher.getGender());
-
+        TeacherEntity teacherEntity = mapper.map(teacher,TeacherEntity.class);
         teacherRepository.save(teacherEntity);
 
     }
@@ -53,17 +39,7 @@ public class TeacherServiceImpl implements TeacherSerivice {
 
     @Override
     public TeacherDto findTeacherDtoById(Integer id) {
-        TeacherDto teacherDto = new TeacherDto();
-        TeacherEntity teacherEntity = teacherRepository.findById(id).get();
-
-        teacherDto.setId(teacherEntity.getId());
-        teacherDto.setSchoolId(teacherEntity.getSchoolId());
-        teacherDto.setName(teacherEntity.getName());
-        teacherDto.setPhone(teacherEntity.getPhone());
-        teacherDto.setSubject(teacherEntity.getSubject());
-        teacherDto.setAddress(teacherEntity.getAddress());
-        teacherDto.setGender(teacherEntity.getGender());
-
+        TeacherDto teacherDto =mapper.map((teacherRepository.findById(id).get()),TeacherDto.class);
         return teacherDto;
     }
 
@@ -74,22 +50,7 @@ public class TeacherServiceImpl implements TeacherSerivice {
 
     @Override
     public List<TeacherDto> getAll() {
-        List<TeacherEntity> all = teacherRepository.findAll();
-        ArrayList<TeacherDto> teacherDtos = new ArrayList<>();
 
-        all.forEach(teacherEntity -> {
-            TeacherDto teacherDto = new TeacherDto();
-            teacherDto.setId(teacherEntity.getId());
-            teacherDto.setSchoolId(teacherEntity.getSchoolId());
-            teacherDto.setName(teacherEntity.getName());
-            teacherDto.setPhone(teacherEntity.getPhone());
-            teacherDto.setSubject(teacherEntity.getSubject());
-            teacherDto.setAddress(teacherEntity.getAddress());
-            teacherDto.setGender(teacherEntity.getGender());
-
-            teacherDtos.add(teacherDto);
-        });
-        return teacherDtos;
-
+        return (List<TeacherDto>) mapper.map((teacherRepository.findAll()), TeacherDto.class);
     }
 }
